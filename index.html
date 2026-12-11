@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Jacaranda | Academia SQL</title>
+
+<style>
+:root {
+ --bg:#080e18;
+ --panel:#111d2b;
+ --panel2:#17283a;
+ --border:#293c50;
+ --green:#40e5a0;
+ --blue:#55baff;
+ --yellow:#ffc857;
+ --red:#ff667b;
+ --text:#e9f0f7;
+ --muted:#91a2b5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Segoe UI,Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:20px 6%;display:flex;justify-content:space-between;
+ align-items:center;background:#0d1825;
+ border-bottom:1px solid var(--border);
+}
+.logo{font-size:23px;font-weight:900;color:var(--green)}
+.logo span{color:white}
+header small{color:var(--muted)}
+.container{max-width:1350px;margin:auto;padding:30px 20px}
+.hero{
+ padding:35px;background:linear-gradient(120deg,#123e3b,#142640);
+ border:1px solid #28534e;border-radius:15px;margin-bottom:25px;
+}
+.hero small{color:var(--green);letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:clamp(28px,5vw,43px);margin:13px 0}
+.hero p{color:#c3d4e2;line-height:1.7;max-width:800px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stat{background:#ffffff12;padding:13px 20px;border-radius:8px;min-width:125px}
+.stat strong{display:block;color:var(--green);font-size:23px}
+.stat span{font-size:12px;color:var(--muted)}
+.section-title{margin:28px 0 15px;font-size:19px}
+.levels{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+ margin-bottom:25px;
+}
+.level{
+ padding:21px;border-radius:12px;border:1px solid var(--border);
+ background:var(--panel);cursor:pointer;transition:.2s;
+}
+.level:hover{transform:translateY(-3px);border-color:var(--green)}
+.level.active{border:2px solid var(--green);background:#14332e}
+.level h3{margin:12px 0 8px}
+.level p{font-size:13px;color:var(--muted);line-height:1.6}
+.level .number{font-size:25px;font-weight:900}
+.easy{color:var(--green)}
+.medium{color:var(--yellow)}
+.hard{color:var(--red)}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:20px}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:21px;margin-bottom:18px;
+}
+.panel h2{font-size:17px;margin-bottom:16px}
+.progress-bg{height:8px;background:#293b4e;border-radius:10px;overflow:hidden}
+.progress{height:100%;width:0;background:var(--green);transition:.3s}
+.progress-text{font-size:12px;color:var(--muted);margin-top:8px}
+.mission{
+ background:var(--panel2);padding:13px;border-radius:8px;
+ border:1px solid var(--border);margin:9px 0;cursor:pointer;
+ transition:.2s;
+}
+.mission:hover,.mission.active{border-color:var(--green)}
+.mission.active{background:#183c37}
+.mission.done{border-color:#26845c}
+.mission small{display:block;color:var(--muted);margin-bottom:5px}
+.mission strong{font-size:13px}
+.check{float:right;color:var(--green)}
+.description{color:#bdccda;line-height:1.7;margin-bottom:17px}
+.objective{
+ background:#18372f;border-left:4px solid var(--green);
+ border-radius:6px;padding:15px;margin-bottom:18px;line-height:1.7;
+}
+.objective strong{color:var(--green)}
+textarea{
+ width:100%;min-height:210px;background:#070e17;
+ border:1px solid #2e465d;border-radius:8px;
+ color:#52e9ae;padding:17px;font-family:Consolas,monospace;
+ font-size:14px;resize:vertical;line-height:1.6;
+}
+textarea:focus{outline:none;border-color:var(--green)}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+button{
+ padding:11px 16px;border:0;border-radius:7px;
+ font-weight:bold;cursor:pointer;transition:.2s;
+}
+button:hover{filter:brightness(1.15)}
+.primary{background:var(--green);color:#08251a}
+.secondary{background:#263c52;color:white}
+.warning{background:#493b25;color:var(--yellow)}
+.output{
+ background:#070e17;border:1px solid var(--border);
+ border-radius:8px;padding:16px;margin-top:18px;
+ min-height:110px;font:13px/1.8 Consolas,monospace;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.success{color:var(--green)}
+.error{color:var(--red)}
+.info{color:var(--blue)}
+.hint{
+ display:none;background:#27331f;padding:14px;
+ border-radius:7px;color:var(--yellow);margin-top:14px;
+ line-height:1.6;
+}
+.schema{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:10px;
+}
+.table-schema{
+ background:var(--panel2);border:1px solid var(--border);
+ padding:13px;border-radius:8px;font-size:12px;
+}
+.table-schema strong{color:var(--blue);font-size:14px}
+.table-schema p{color:var(--muted);margin-top:7px;line-height:1.7}
+.cheat{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:12px;
+}
+.cheat div{
+ background:var(--panel2);padding:14px;
+ border:1px solid var(--border);border-radius:8px;
+}
+.cheat code{color:var(--green);font-weight:bold}
+.cheat p{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+.overlay{
+ position:fixed;inset:0;background:#000c;z-index:10;
+ display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal{
+ background:#132333;border:1px solid var(--green);
+ padding:35px;border-radius:15px;text-align:center;
+ max-width:470px;width:100%;
+}
+.modal h2{color:var(--green);font-size:29px;margin:15px}
+.modal p{color:#bdccda;line-height:1.7}
+.modal button{margin-top:20px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .levels{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SQL <span>JACARANDA</span></div>
+ <small>IES JACARANDA · BRENES</small>
+</header>
+
+<div class="container">
+
+<section class="hero">
+ <small>ACADEMIA DE ADMINISTRADORES · EXPEDIENTE IJ-2026</small>
+ <h1>El desafío de la Base de Datos</h1>
+ <p>
+ Bienvenido al departamento de informática del IES Jacaranda.
+ El sistema necesita un nuevo administrador capaz de crear,
+ modificar y gestionar las bases de datos del centro.
+ Completa las misiones, demuestra tus conocimientos SQL
+ y consigue el rango de Administrador Maestro.
+ </p>
+ <div class="stats">
+  <div class="stat"><strong id="totalDone">0/30</strong><span>Retos superados</span></div>
+  <div class="stat"><strong id="totalQueries">0</strong><span>Consultas realizadas</span></div>
+  <div class="stat"><strong id="points">0</strong><span>Puntos obtenidos</span></div>
+  <div class="stat"><strong id="rank">Novato</strong><span>Rango actual</span></div>
+ </div>
+</section>
+
+<h2 class="section-title">🎮 Selecciona tu nivel de dificultad</h2>
+
+<div class="levels">
+ <div class="level active" id="level0" onclick="selectLevel(0)">
+  <div class="number easy">01</div>
+  <h3>🌱 Aprendiz SQL</h3>
+  <p>10 retos · Fácil</p>
+  <p>Aprende a crear tablas, insertar registros y modificar datos.</p>
+ </div>
+ <div class="level" id="level1" onclick="selectLevel(1)">
+  <div class="number medium">02</div>
+  <h3>💻 Técnico de Bases de Datos</h3>
+  <p>10 retos · Intermedio</p>
+  <p>Trabaja con columnas, claves, restricciones y relaciones.</p>
+ </div>
+ <div class="level" id="level2" onclick="selectLevel(2)">
+  <div class="number hard">03</div>
+  <h3>🚀 Administrador Maestro</h3>
+  <p>10 retos · Difícil</p>
+  <p>Gestiona estructuras, elimina tablas y resuelve problemas.</p>
+ </div>
+</div>
+
+<div class="layout">
+
+<aside>
+ <div class="panel">
+  <h2>📋 Misiones del nivel</h2>
+  <div class="progress-bg"><div class="progress" id="progress"></div></div>
+  <div class="progress-text" id="progressText">0% completado</div>
+  <br>
+  <div id="missionList"></div>
+ </div>
+
+ <div class="panel">
+  <h2>🏫 Base de datos del instituto</h2>
+  <p class="description">
+   <span class="success">●</span> jacaranda_db
+   <br><br>
+   Sistema de gestión del centro educativo.
+  </p>
+  <div class="schema">
+   <div class="table-schema">
+    <strong>alumnos</strong>
+    <p>id · nombre · apellidos · curso · email</p>
+   </div>
+   <div class="table-schema">
+    <strong>profesores</strong>
+    <p>id · nombre · departamento</p>
+   </div>
+   <div class="table-schema">
+    <strong>aulas</strong>
+    <p>id · nombre · capacidad</p>
+   </div>
+   <div class="table-schema">
+    <strong>departamentos</strong>
+    <p>id · nombre · jefe</p>
+   </div>
+   <div class="table-schema">
+    <strong>incidencias</strong>
+    <p>id · descripcion · fecha</p>
+   </div>
+   <div class="table-schema">
+    <strong>matriculas</strong>
+    <p>id · alumno_id · curso</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>⚙️ Opciones</h2>
+  <button class="secondary" style="width:100%" onclick="resetProgress()">
+   Reiniciar progreso
+  </button>
+ </div>
+</aside>
+
+<main>
+
+ <div class="panel">
+  <h2 id="missionTitle">Reto 1: Crear una tabla</h2>
+  <p class="description" id="missionDescription"></p>
+
+  <div class="objective">
+   <strong>🎯 OBJETIVO DE LA MISIÓN</strong>
+   <p id="objective"></p>
+  </div>
+
+  <p class="info" style="font-size:12px">TERMINAL SQL · MYSQL</p>
+  <br>
+
+  <textarea id="sql" spellcheck="false"
+   placeholder="Escribe tu sentencia SQL aquí..."></textarea>
+
+  <div class="buttons">
+   <button class="primary" onclick="executeSQL()">▶ Ejecutar SQL</button>
+   <button class="warning" onclick="toggleHint()">💡 Ver pista</button>
+   <button class="secondary" onclick="clearSQL()">Limpiar</button>
+   <button class="secondary" onclick="nextMission()">Siguiente reto →</button>
+  </div>
+
+  <div class="hint" id="hint"></div>
+
+  <div class="output" id="output">
+   <span class="info">mysql> Conexión establecida con jacaranda_db.</span>
+   <br>Esperando consulta...
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>📘 Chuleta SQL completa</h2>
+  <div class="cheat">
+   <div><code>CREATE DATABASE</code><p>Crea una base de datos.</p></div>
+   <div><code>CREATE TABLE</code><p>Crea una tabla con sus columnas.</p></div>
+   <div><code>INSERT INTO</code><p>Inserta nuevos registros.</p></div>
+   <div><code>SELECT</code><p>Consulta los datos almacenados.</p></div>
+   <div><code>UPDATE</code><p>Modifica registros existentes.</p></div>
+   <div><code>DELETE FROM</code><p>Elimina registros concretos.</p></div>
+   <div><code>ALTER TABLE ADD</code><p>Añade una columna.</p></div>
+   <div><code>ALTER TABLE MODIFY</code><p>Cambia el tipo de una columna.</p></div>
+   <div><code>ALTER TABLE DROP</code><p>Elimina una columna.</p></div>
+   <div><code>ALTER TABLE RENAME</code><p>Cambia el nombre de una tabla.</p></div>
+   <div><code>TRUNCATE TABLE</code><p>Vacía todos los registros.</p></div>
+   <div><code>DROP TABLE</code><p>Elimina una tabla completa.</p></div>
+   <div><code>PRIMARY KEY</code><p>Identifica cada registro de forma única.</p></div>
+   <div><code>FOREIGN KEY</code><p>Relaciona dos tablas.</p></div>
+   <div><code>NOT NULL</code><p>Obliga a introducir un valor.</p></div>
+   <div><code>UNIQUE</code><p>Evita valores duplicados.</p></div>
+   <div><code>DEFAULT</code><p>Asigna un valor por defecto.</p></div>
+   <div><code>AUTO_INCREMENT</code><p>Genera identificadores automáticos.</p></div>
+   <div><code>DESCRIBE</code><p>Muestra la estructura de una tabla.</p></div>
+   <div><code>SHOW TABLES</code><p>Muestra las tablas existentes.</p></div>
+  </div>
+ </div>
+
+</main>
+</div>
+</div>
+
+<div class="overlay" id="overlay">
+ <div class="modal">
+  <div style="font-size:45px">🏆</div>
+  <h2 id="modalTitle">¡Nivel completado!</h2>
+  <p id="modalText"></p>
+  <button class="primary" onclick="closeModal()">Continuar</button>
+ </div>
+</div>
+
+<footer>
+ IES Jacaranda · Brenes | Academia de Bases de Datos
+ <br>Aprende SQL practicando · Proyecto educativo
+</footer>
+
+<script>
+
+const levels = [
+
+{
+ name:"Aprendiz SQL",
+ missions:[
+  ["Crear una tabla de aulas","El instituto necesita registrar sus aulas disponibles.","Crea una tabla llamada aulas con id INT PRIMARY KEY, nombre VARCHAR(50) y capacidad INT.","CREATE TABLE aulas (id INT PRIMARY KEY, nombre VARCHAR(50), capacidad INT);","CREATE TABLE aulas"],
+  ["Crear la tabla de departamentos","El centro quiere organizar sus departamentos educativos.","Crea una tabla departamentos con id INT y nombre VARCHAR(50).","CREATE TABLE departamentos (id INT, nombre VARCHAR(50));","CREATE TABLE departamentos"],
+  ["Registrar un alumno","Un alumno nuevo acaba de matricularse.","Inserta en alumnos un registro con id 101, nombre 'Lucia' y curso '1DAW'.","INSERT INTO alumnos (id,nombre,curso) VALUES (101,'Lucia','1DAW');","INSERT INTO alumnos"],
+  ["Registrar un profesor","Se incorpora un nuevo profesor al departamento de informática.","Inserta un profesor con id 8, nombre 'Carlos' y departamento 'Informática'.","INSERT INTO profesores (id,nombre,departamento) VALUES (8,'Carlos','Informatica');","INSERT INTO profesores"],
+  ["Consultar los alumnos","Jefatura quiere consultar todos los alumnos registrados.","Muestra todos los registros de la tabla alumnos.","SELECT * FROM alumnos;","SELECT * FROM alumnos"],
+  ["Consultar los profesores","Necesitamos consultar la información del profesorado.","Muestra todos los profesores.","SELECT * FROM profesores;","SELECT * FROM profesores"],
+  ["Modificar un alumno","Un alumno ha cambiado de curso.","Cambia el curso del alumno con id 101 a '2DAW'.","UPDATE alumnos SET curso='2DAW' WHERE id=101;","UPDATE alumnos"],
+  ["Cambiar un departamento","Un profesor cambia al departamento de informática.","Actualiza el departamento del profesor con id 2 a 'Informatica'.","UPDATE profesores SET departamento='Informatica' WHERE id=2;","UPDATE profesores"],
+  ["Eliminar un alumno","Se ha detectado una matrícula de prueba incorrecta.","Elimina el alumno cuyo id sea 5.","DELETE FROM alumnos WHERE id=5;","DELETE FROM alumnos"],
+  ["Eliminar una incidencia","Una incidencia de prueba debe desaparecer del sistema.","Elimina de incidencias el registro con id 3.","DELETE FROM incidencias WHERE id=3;","DELETE FROM incidencias"]
+ ]
+},
+
+{
+ name:"Técnico de Bases de Datos",
+ missions:[
+  ["Añadir el email","Secretaría necesita guardar el correo electrónico de los alumnos.","Añade una columna email VARCHAR(100) a alumnos.","ALTER TABLE alumnos ADD COLUMN email VARCHAR(100);","ALTER TABLE alumnos|ADD"],
+  ["Añadir teléfono","El centro quiere guardar los teléfonos del profesorado.","Añade telefono VARCHAR(15) a profesores.","ALTER TABLE profesores ADD COLUMN telefono VARCHAR(15);","ALTER TABLE profesores|ADD"],
+  ["Modificar el nombre","La columna nombre debe admitir más caracteres.","Cambia el tipo de nombre en alumnos a VARCHAR(100).","ALTER TABLE alumnos MODIFY COLUMN nombre VARCHAR(100);","ALTER TABLE alumnos|MODIFY"],
+  ["Eliminar una columna","La tabla de aulas contiene una columna innecesaria llamada temporal.","Elimina la columna temporal de aulas.","ALTER TABLE aulas DROP COLUMN temporal;","ALTER TABLE aulas|DROP COLUMN"],
+  ["Cambiar el nombre de una tabla","La tabla aulas ahora se llamará espacios.","Renombra aulas a espacios.","ALTER TABLE aulas RENAME TO espacios;","ALTER TABLE aulas|RENAME"],
+  ["Crear una clave primaria","Cada departamento necesita un identificador único.","Define id como PRIMARY KEY al crear la tabla departamentos.","CREATE TABLE departamentos (id INT PRIMARY KEY, nombre VARCHAR(50));","CREATE TABLE departamentos|PRIMARY KEY"],
+  ["Crear un valor obligatorio","Todos los alumnos deben tener nombre.","Crea una tabla alumnos_nuevos donde nombre VARCHAR(60) sea NOT NULL.","CREATE TABLE alumnos_nuevos (id INT PRIMARY KEY, nombre VARCHAR(60) NOT NULL);","CREATE TABLE alumnos_nuevos|NOT NULL"],
+  ["Evitar correos duplicados","Cada profesor debe tener un correo diferente.","Crea una tabla correos con email VARCHAR(100) UNIQUE.","CREATE TABLE correos (email VARCHAR(100) UNIQUE);","CREATE TABLE correos|UNIQUE"],
+  ["Asignar valor por defecto","Las nuevas aulas tendrán una capacidad inicial de 25.","Crea aulas_nuevas con capacidad INT DEFAULT 25.","CREATE TABLE aulas_nuevas (id INT PRIMARY KEY, capacidad INT DEFAULT 25);","CREATE TABLE aulas_nuevas|DEFAULT"],
+  ["Crear relación entre tablas","Cada matrícula debe pertenecer a un alumno.","Crea matriculas con alumno_id como FOREIGN KEY que referencia alumnos(id).","CREATE TABLE matriculas (id INT PRIMARY KEY, alumno_id INT, FOREIGN KEY (alumno_id) REFERENCES alumnos(id));","CREATE TABLE matriculas|FOREIGN KEY"]
+ ]
+},
+
+{
+ name:"Administrador Maestro",
+ missions:[
+  ["Crear una base de datos","El instituto necesita una base de datos nueva para sus actividades.","Crea una base de datos llamada actividades_jacaranda.","CREATE DATABASE actividades_jacaranda;","CREATE DATABASE actividades_jacaranda"],
+  ["Vaciar incidencias","Se van a eliminar todos los registros antiguos de incidencias, conservando su estructura.","Utiliza TRUNCATE TABLE sobre incidencias.","TRUNCATE TABLE incidencias;","TRUNCATE TABLE incidencias"],
+  ["Eliminar una tabla antigua","La tabla pruebas_antiguas ya no se necesita.","Elimina completamente la tabla pruebas_antiguas.","DROP TABLE pruebas_antiguas;","DROP TABLE pruebas_antiguas"],
+  ["Eliminar una tabla de forma segura","La tabla temporal puede no existir.","Elimina temporal si existe usando IF EXISTS.","DROP TABLE IF EXISTS temporal;","DROP TABLE IF EXISTS temporal"],
+  ["Cambiar nombre de columna","La columna nombre de alumnos debe llamarse nombre_completo.","Usa CHANGE COLUMN para cambiar nombre a nombre_completo VARCHAR(100).","ALTER TABLE alumnos CHANGE COLUMN nombre nombre_completo VARCHAR(100);","ALTER TABLE alumnos|CHANGE COLUMN"],
+  ["Crear tabla con incremento automático","Los identificadores de incidencias deben generarse automáticamente.","Crea incidencias_nuevas con id INT AUTO_INCREMENT PRIMARY KEY y descripcion TEXT.","CREATE TABLE incidencias_nuevas (id INT AUTO_INCREMENT PRIMARY KEY, descripcion TEXT);","CREATE TABLE incidencias_nuevas|AUTO_INCREMENT"],
+  ["Eliminar varias columnas","Una tabla contiene datos que ya no se necesitan.","Elimina la columna temporal de profesores mediante ALTER TABLE.","ALTER TABLE profesores DROP COLUMN temporal;","ALTER TABLE profesores|DROP COLUMN"],
+  ["Crear una tabla completa","El departamento necesita almacenar información de los cursos.","Crea cursos con id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(50) NOT NULL y horas INT DEFAULT 100.","CREATE TABLE cursos (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(50) NOT NULL, horas INT DEFAULT 100);","CREATE TABLE cursos|AUTO_INCREMENT|NOT NULL|DEFAULT"],
+  ["Modificar una tabla de forma avanzada","La secretaría necesita que los correos sean únicos.","Modifica la tabla alumnos para añadir una restricción UNIQUE a email.","ALTER TABLE alumnos ADD CONSTRAINT uq_email UNIQUE (email);","ALTER TABLE alumnos|UNIQUE"],
+  ["Reconstrucción del sistema","El sistema de pruebas debe quedar limpio y preparado para una nueva actividad.","Elimina la tabla respaldo_2024 utilizando DROP TABLE IF EXISTS.","DROP TABLE IF EXISTS respaldo_2024;","DROP TABLE IF EXISTS respaldo_2024"]
+ ]
+}
+
+];
+
+let currentLevel=0;
+let currentMission=0;
+let completed=[];
+let queries=0;
+let points=0;
+let hints=0;
+
+function key(){
+ return currentLevel+"-"+currentMission;
+}
+
+function getMission(){
+ return levels[currentLevel].missions[currentMission];
+}
+
+function selectLevel(n){
+ currentLevel=n;
+ currentMission=0;
+ document.querySelectorAll(".level").forEach((el,i)=>{
+  el.classList.toggle("active",i===n);
+ });
+ render();
+}
+
+function render(){
+ const list=document.getElementById("missionList");
+ const missions=levels[currentLevel].missions;
+
+ list.innerHTML=missions.map((m,i)=>{
+  const done=completed.includes(currentLevel+"-"+i);
+  return `<div class="mission ${currentMission===i?'active':''} ${done?'done':''}" onclick="selectMission(${i})">
+   <small>RETO ${i+1} · ${done?'COMPLETADO':'PENDIENTE'}</small>
+   <strong>${m[0]}</strong>
+   <span class="check">${done?'✓':'○'}</span>
+  </div>`;
+ }).join("");
+
+ const doneCount=missions.filter((m,i)=>completed.includes(currentLevel+"-"+i)).length;
+
+ document.getElementById("progress").style.width=(doneCount/10*100)+"%";
+ document.getElementById("progressText").textContent=doneCount+"/10 misiones completadas";
+
+ const m=getMission();
+ document.getElementById("missionTitle").textContent="Reto "+(currentMission+1)+": "+m[0];
+ document.getElementById("missionDescription").textContent=m[1];
+ document.getElementById("objective").textContent=m[2];
+ document.getElementById("sql").value="";
+ document.getElementById("hint").style.display="none";
+ document.getElementById("output").innerHTML='<span class="info">mysql> Misión cargada. Esperando consulta SQL...</span>';
+
+ updateStats();
+}
+
+function selectMission(i){
+ currentMission=i;
+ render();
+}
+
+function updateStats(){
+ document.getElementById("totalDone").textContent=completed.length+"/30";
+ document.getElementById("totalQueries").textContent=queries;
+ document.getElementById("points").textContent=points;
+
+ let rank="Novato";
+ if(completed.length>=5)rank="Aprendiz";
+ if(completed.length>=10)rank="Técnico";
+ if(completed.length>=20)rank="Experto";
+ if(completed.length===30)rank="Maestro";
+
+ document.getElementById("rank").textContent=rank;
+}
+
+function normalize(s){
+ return s.toLowerCase().replace(/`/g,"").replace(/\s+/g," ").trim();
+}
+
+function executeSQL(){
+ const sql=document.getElementById("sql").value.trim();
+ const output=document.getElementById("output");
+
+ if(!sql){
+  output.innerHTML='<span class="error">ERROR: Escribe una sentencia SQL.</span>';
+  return;
+ }
+
+ queries++;
+
+ const m=getMission();
+ const rules=m[3].split("|").map(normalize);
+ const text=normalize(sql);
+
+ // Comprobación orientativa de las palabras y estructuras esperadas.
+ const valid=rules.every(rule=>text.includes(rule));
+
+ if(valid){
+  const k=key();
+  if(!completed.includes(k)){
+   completed.push(k);
+   points+=100;
+  }
+
+  output.innerHTML=
+   '<span class="success">✓ CONSULTA ACEPTADA</span>\n'+
+   '<span class="info">mysql> Sentencia reconocida correctamente.</span>\n'+
+   '<span class="success">¡Has superado el reto!</span>\n\n'+
+   'Sistema: jacaranda_db\n'+
+   'Nivel: '+levels[currentLevel].name+'\n'+
+   'Recompensa: 100 puntos';
+
+  const done=levels[currentLevel].missions.every((x,i)=>completed.includes(currentLevel+"-"+i));
+
+  updateStats();
+  render();
+
+  if(done){
+   document.getElementById("modalTitle").textContent="¡Nivel completado!";
+   document.getElementById("modalText").textContent=
+    "Has superado los 10 retos de "+levels[currentLevel].name+". ¡Enhorabuena! Has conseguido 1000 puntos en este nivel.";
+   document.getElementById("overlay").style.display="flex";
+  }
+ }else{
+  output.innerHTML=
+   '<span class="error">✗ CONSULTA INCORRECTA</span>\n'+
+   'La sentencia no coincide con los requisitos de la misión.\n'+
+   '<span class="info">Revisa la tabla, el comando y las columnas.</span>';
+  updateStats();
+ }
+}
+
+function toggleHint(){
+ const el=document.getElementById("hint");
+ const m=getMission();
+
+ if(el.style.display==="block"){
+  el.style.display="none";
+ }else{
+  el.textContent="💡 PISTA: "+m[3].replace(/\|/g," + ");
+  el.style.display="block";
+  hints++;
+ }
+}
+
+function clearSQL(){
+ document.getElementById("sql").value="";
+}
+
+function nextMission(){
+ if(currentMission<9){
+  selectMission(currentMission+1);
+ }else{
+  selectMission(0);
+ }
+}
+
+function closeModal(){
+ document.getElementById("overlay").style.display="none";
+}
+
+function resetProgress(){
+ if(confirm("¿Seguro que quieres reiniciar todos los niveles y perder los puntos?")){
+  completed=[];
+  points=0;
+  queries=0;
+  hints=0;
+  currentLevel=0;
+  currentMission=0;
+
+  document.querySelectorAll(".level").forEach((el,i)=>{
+   el.classList.toggle("active",i===0);
+  });
+
+  render();
+ }
+}
+
+document.getElementById("sql").addEventListener("keydown",function(e){
+ if(e.ctrlKey&&e.key==="Enter")executeSQL();
+});
+
+render();
+
+</script>
+</body>
+</html>
